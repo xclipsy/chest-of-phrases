@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Baúl de las Frases</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Un motor semántico sobre 100 citas del <em>quote garden</em></p>
+      <h1>El Baúl de las Frases</h1>
+      <p class="subtitle">
+        Frases scrapeadas en vivo desde <code>quotes.toscrape.com</code>, sin una sola línea de citas en el código.
+        Busca por “vibras”, debate con fuentes o empaqueta presupuestos de traducción.
+      </p>
+      <div class="status" id="status"><span class="dot"></span> Conectando con la fuente…</div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="buscar">Buscador de Vibras</button>
+    <button class="tab" data-tab="debate">Orador de Debates</button>
+    <button class="tab" data-tab="batch">Optimizador de Presupuesto</button>
+  </nav>
+
+  <main class="content">
+
+    <section class="panel active" id="panel-buscar">
+      <h2>Buscador de “Vibras” o Emociones</h2>
+      <p class="hint">
+        Escribe una situación, una emoción o un pensamiento abstracto. El buscador analiza la <strong>intención</strong>
+        de tu frase y devuelve las 3 citas que mejor conectan con el sentimiento, incluso si no comparten ni una palabra contigo.
+      </p>
+      <div class="input-row">
+        <textarea id="search-input" rows="3" placeholder="Ej.: Siento que el tiempo pasa muy rápido y no estoy logrando mis metas…"></textarea>
+        <button class="btn" id="search-btn">Buscar vibra</button>
+      </div>
+      <div class="results" id="search-results"></div>
+    </section>
+
+    <section class="panel" id="panel-debate">
+      <h2>El Orador de Debates Respaldado</h2>
+      <p class="hint">
+        Haz una pregunta filosófica o compleja. Primero busco en la base de datos frases relacionadas y luego redacto
+        un mini-ensayo de dos párrafos <strong>cuyos argumentos citan textualmente</strong> esas fuentes. Si no hay material, lo admito.
+      </p>
+      <div class="input-row">
+        <textarea id="debate-input" rows="3" placeholder="Ej.: ¿Es más importante el conocimiento o la imaginación?"></textarea>
+        <button class="btn" id="debate-btn">Plantear debate</button>
+      </div>
+      <div class="results" id="debate-results"></div>
+    </section>
+
+    <section class="panel" id="panel-batch">
+      <h2>El Optimizador de Presupuesto y Empaquetado</h2>
+      <p class="hint">
+        Tomo las 100 frases de la base, simulo su traducción al japonés y su contexto histórico, y las agrupo en
+        <strong>lotes perfectos</strong>: la mayor cantidad de frases por petición sin romper el límite del proveedor. Al final arrojo el recibo.
+      </p>
+      <div class="config-box">
+        <label for="limit-tokens">Límite por petición (fragmentos / tokens) <span id="limit-value">500</span></label>
+        <input type="range" id="limit-tokens" min="100" max="2000" step="50" value="500">
+        <label class="check"><input type="checkbox" id="simulate-translation" checked> Simular traducción al japonés (factor ~1.6×)</label>
+        <label class="check"><input type="checkbox" id="include-history"> Incluir explicación de contexto histórico</label>
+        <button class="btn" id="batch-btn">Optimizar y empaquetar</button>
+      </div>
+      <div class="results" id="batch-results"></div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>Datos vivos de <code>quotes.toscrape.com</code> &middot; Embeddings multilingües ONNX &middot; FastAPI</p>
+  </footer>
+
+  <div class="loader hidden" id="loader"><span class="spinner"></span> Trabajando…</div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
